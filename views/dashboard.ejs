@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lecturer Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body style="background-color: #f4f7f6;">
+
+<div class="dashboard-container" style="max-width: 1000px; margin: 20px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+    <header class="dash-header" style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #eee; padding-bottom: 20px;">
+        <div>
+            <h2 style="color: #002347; margin: 0;">Welcome, <%= lecturer.name %></h2>
+            <p style="color: #666; font-style: italic; margin: 5px 0;"><%= lecturer.field_of_study %></p>
+        </div>
+        <a href="/logout" style="color: #ff4d4d; font-weight: bold; text-decoration: none; border: 1px solid #ff4d4d; padding: 8px 20px; border-radius: 5px;">Logout</a>
+    </header>
+
+    <div class="stat-cards" style="display: flex; gap: 20px; margin-top: 30px;">
+        <div class="card" style="flex: 1; background: #002347; color: white; padding: 20px; border-radius: 10px; text-align: center;">
+            <span class="num" style="font-size: 2rem; display: block; font-weight: bold;"><%= lecturer.confirmed_count %></span>
+            <label>Confirmed Students</label>
+        </div>
+        <div class="card" style="flex: 1; background: #b38f4d; color: white; padding: 20px; border-radius: 10px; text-align: center;">
+            <span class="num" style="font-size: 2rem; display: block; font-weight: bold;"><%= applications.length %></span>
+            <label>Interested Students</label>
+        </div>
+    </div>
+
+    <main class="pitch-list" style="margin-top: 40px;">
+        <h3 style="color: #002347; border-left: 5px solid #b38f4d; padding-left: 15px;">Student Topic Pitches</h3>
+        
+        <% if (applications.length === 0) { %>
+            <p style="text-align: center; margin-top: 20px; color: #888;">No applications received yet.</p>
+        <% } %>
+
+        <% applications.forEach(app => { %>
+            <div class="pitch-card" style="border: 1px solid #ddd; padding: 20px; border-radius: 8px; margin-top: 20px; background: #fafafa;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h4 style="margin: 0; color: #002347;"><%= app.topic_title %></h4>
+                    <span class="status <%= app.status === 'confirmed' ? 'status-confirmed' : 'status-pending' %>">
+                        <%= app.status.toUpperCase() %>
+                    </span>
+                </div>
+                
+                <p style="margin: 10px 0;"><strong>Student:</strong> <%= app.student_name %> (<%= app.student_email %>)</p>
+                <div class="pitch-body" style="background: white; border-radius: 5px; padding: 15px; border: 1px solid #eee; margin: 15px 0;">
+                    <p style="margin: 0; color: #444; line-height: 1.6;"><%= app.topic_description %></p>
+                </div>
+
+                <div class="feedback-area" style="margin: 15px 0; padding-top: 10px; border-top: 1px dashed #ccc;">
+                    <h5 style="margin: 0 0 5px 0; color: #b38f4d;">Lecturer Feedback:</h5>
+                    <% if (app.feedback) { %>
+                        <div style="background: #fffde7; padding: 10px; border-radius: 4px; border-left: 4px solid #fbc02d;">
+                            <p style="margin: 0; font-style: italic;"><%= app.feedback %></p>
+                        </div>
+                    <% } else { %>
+                        <form action="/submit-feedback" method="POST" style="display: flex; flex-direction: column; gap: 8px;">
+                            <input type="hidden" name="appId" value="<%= app.id %>">
+                            <input type="hidden" name="lecturerId" value="<%= lecturer.id %>">
+                            <textarea name="feedbackText" placeholder="Provide feedback or ask for revisions..." required style="width: 100%; min-height: 60px; padding: 10px; border-radius: 4px; border: 1px solid #ccc; font-family: inherit;"></textarea>
+                            <button type="submit" style="align-self: flex-start; background: #002347; color: white; border: none; padding: 6px 15px; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">Post Feedback</button>
+                        </form>
+                    <% } %>
+                </div>
+
+                <div class="pitch-actions" style="display: flex; gap: 10px; margin-top: 15px;">
+                    <% if (app.status === 'pending') { %>
+                        <form action="/confirm-application" method="POST">
+                            <input type="hidden" name="appId" value="<%= app.id %>">
+                            <input type="hidden" name="lecturerId" value="<%= lecturer.id %>">
+                            <button type="submit" style="background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold;">Confirm Student</button>
+                        </form>
+
+                        <form action="/decline-application" method="POST" onsubmit="return confirm('Are you sure?');">
+                            <input type="hidden" name="appId" value="<%= app.id %>">
+                            <input type="hidden" name="lecturerId" value="<%= lecturer.id %>">
+                            <button type="submit" style="background: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold;">Decline</button>
+                        </form>
+                    <% } else { %>
+                        <button disabled style="background: #ccc; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: not-allowed;">Confirmed</button>
+                    <% } %>
+                </div>
+            </div>
+        <% }) %>
+    </main>
+</div>
+</body>
+</html>

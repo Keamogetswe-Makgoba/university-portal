@@ -1,0 +1,110 @@
+:root {
+    --navy: #002347;
+    --gold: #b38f4d;
+    --white: #ffffff;
+    --bg-light: #f8f9fa;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-light);
+}
+
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,35,71,0.8), rgba(0,35,71,0.8)), url('https://images.unsplash.com/photo-1541339907198-e08756ebafe3?auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--white);
+    text-align: center;
+}
+
+.btn-get-started {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 35px;
+    background-color: var(--gold);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+.btn-get-started:hover {
+    background-color: #96753d;
+    transform: translateY(-3px);
+}
+
+.dash-header {
+    background: var(--navy);
+    color: white;
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-cards {
+    display: flex;
+    gap: 20px;
+}
+
+.pitch-card {
+    background: white;
+    margin: 20px 0;
+    padding: 20px;
+    border-left: 5px solid var(--gold);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.pitch-body {
+    background: #f9f9f9;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 4px;
+    font-style: italic;
+    max-height: 200px; /* Keeps long pitches scrollable */
+    overflow-y: auto;
+}
+
+:root { --navy: #002347; --gold: #b38f4d; --light: #f4f4f4; }
+body { font-family: sans-serif; margin: 0; background: var(--light); }
+
+/* Hero Section */
+.hero { height: 100vh; background: var(--navy); color: white; display: flex; 
+        flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.btn-get-started { padding: 15px 30px; background: var(--gold); color: white; 
+                   text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: 20px; }
+
+/* Lecturer Cards */
+.lecturer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding: 40px; }
+.card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+.stats { display: flex; justify-content: space-between; border-top: 1px solid #ddd; margin-top: 15px; padding-top: 10px; }
+.stat-box { text-align: center; cursor: pointer; }
+.highlight { color: var(--gold); font-size: 1.2rem; font-weight: bold; }
+
+/* Modal */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); }
+.modal-content { background: white; width: 500px; margin: 50px auto; padding: 30px; border-radius: 10px; }
+textarea { width: 100%; height: 150px; margin: 10px 0; }
+
+.status{
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 15px;
+}
+
+.status-confirmed{
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-pending{
+    background: #eee;
+    color: #555;
+}

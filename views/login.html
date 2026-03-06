@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Lecturer Login</title>
+</head>
+<body class="hero"> 
+    <div class="login-card" style="background: white; padding: 40px; border-radius: 10px; color: #333; position: relative; width: 350px;">
+        
+        <a href="/" style="color: #002347; text-decoration: none; font-size: 0.9rem; font-weight: bold; display: inline-block; margin-bottom: 20px;">
+            ← Back to Home
+        </a>
+
+        <h2>Faculty Login</h2>
+        <form action="/login" method="POST">
+            <div style="margin-bottom: 15px;">
+                <label>University Email</label><br>
+                <input type="email" name="email" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label>Password</label><br>
+                <input type="password" name="password" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+            </div>
+            <button type="submit" class="btn-get-started" style="border: none; width: 100%; cursor: pointer; padding: 12px; border-radius: 4px;">
+                Login to Dashboard
+            </button>
+        </form>
+    </div>
+</body>
+</html>

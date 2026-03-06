@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Find a Supervisor</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar" style="background: #002347; padding: 15px; display: flex; justify-content: space-between; align-items: center; color: white;">
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <a href="/" style="color: white; text-decoration: none;">Home</a>
+            <h1 style="margin: 0; font-size: 1.2rem;">Available Supervisors</h1>
+        </div>
+        <a href="/login" style="color: white; text-decoration: none; border: 1px solid white; padding: 5px 15px; border-radius: 4px;">Lecturer Login</a>
+    </nav>
+
+    <div style="text-align: center; padding: 30px;">
+        <input type="text" id="searchInput" onkeyup="filterLecturers()" 
+               placeholder="Search by name or field (e.g. Data Science, Networks)..." 
+               style="width: 60%; padding: 12px; font-size: 16px; border: 2px solid #002347; border-radius: 25px; outline: none;">
+    </div>
+
+    <div id="lecturerGrid" class="lecturer-grid"></div>
+
+    <div id="interestModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()" style="cursor:pointer; float:right; font-size: 28px;">&times;</span>
+            <h2 id="modalLecturerName">Apply</h2>
+            <form action="/submit-interest" method="POST">
+                <input type="hidden" name="lecturer_id" id="modalLecturerId">
+                <input type="text" name="student_name" placeholder="Full Name" required style="width:100%; margin: 10px 0; padding: 10px;">
+                <input type="email" name="student_email" placeholder="University Email" required style="width:100%; margin: 10px 0; padding: 10px;">
+                <input type="text" name="topic_title" placeholder="Proposed Research Title" required style="width:100%; margin: 10px 0; padding: 10px;">
+                <textarea name="topic_description" id="topicDescription" placeholder="Your pitch (max 500 words)" required style="width:100%; height: 150px; margin: 10px 0; padding: 10px;"></textarea>
+                <p id="wordCountLabel">Words: <span id="wordCount">0</span>/500</p>
+                <button type="submit" id="submitBtn" disabled style="width:100%; padding: 12px; background: #b38f4d; color: white; border: none; cursor: pointer;">Submit Interest</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/script.js"></script>
+    <script>
+        function filterLecturers() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.getElementsByClassName('card');
+
+            for (let i = 0; i < cards.length; i++) {
+                let nameText = cards[i].getElementsByTagName('h3')[0].innerText.toLowerCase();
+                let fieldText = cards[i].getElementsByTagName('p')[0].innerText.toLowerCase();
+                
+                if (fieldText.includes(input) || nameText.includes(input)) {
+                    cards[i].style.display = "";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
